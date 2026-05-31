@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Cards | Tech Club Member Profiles</title>
+    <!-- Google Fonts for modern and clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Link to the CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Subtle background glowing shapes for mirror/glass aesthetics -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="container">
+        <!-- Page Header -->
+        <header class="header">
+            <h1 class="main-title">Tech Club Profiles</h1>
+            <p class="subtitle">Meet our talented student developers, designers, and innovators. Move your mouse over the cards to experience the 3D tilt effect!</p>
+        </header>
+
+        <!-- Profiles Responsive Grid Layout -->
+        <main class="profile-grid">
+            
+            <!-- Card 1: Alex Rivera (Cyan Accent Class) -->
+            <div class="profile-card card-cyan">
+                <!-- Card Inner Content Area -->
+                <div class="card-inner">
+                    <!-- Photo Section -->
+                    <div class="photo-container">
+                        <img src="assets/avatar_alex.png" alt="Alex Rivera" class="student-photo">
+                    </div>
+                    <!-- Student Info -->
+                    <h2 class="student-name">Alex Rivera</h2>
+                    <span class="course-badge">Computer Science</span>
+                    
+                    <p class="bio">"Full-stack enthusiast passionate about automation, clean algorithms, and open-source software."</p>
+                    
+                    <!-- Skills Area -->
+                    <div class="skills-section">
+                        <h3 class="section-title">Core Skills</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Git</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Action Button -->
+                    <button class="contact-btn" onclick="connectStudent('Alex Rivera')">Contact Me</button>
+                </div>
+            </div>
+
+            <!-- Card 2: Jessica Chen (Pink Accent Class) -->
+            <div class="profile-card card-pink">
+                <div class="card-inner">
+                    <div class="photo-container">
+                        <img src="assets/avatar_jessica.png" alt="Jessica Chen" class="student-photo">
+                    </div>
+                    <h2 class="student-name">Jessica Chen</h2>
+                    <span class="course-badge">UI/UX Design</span>
+                    
+                    <p class="bio">"Visual storyteller focused on creating accessible, inclusive, and delightful digital user interfaces."</p>
+                    
+                    <div class="skills-section">
+                        <h3 class="section-title">Core Skills</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Illustrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="contact-btn" onclick="connectStudent('Jessica Chen')">Contact Me</button>
+                </div>
+            </div>
+
+            <!-- Card 3: Marcus Vance (Green Accent Class) -->
+            <div class="profile-card card-green">
+                <div class="card-inner">
+                    <div class="photo-container">
+                        <img src="assets/avatar_marcus.png" alt="Marcus Vance" class="student-photo">
+                    </div>
+                    <h2 class="student-name">Marcus Vance</h2>
+                    <span class="course-badge">Cyber Security</span>
+                    
+                    <p class="bio">"Securing the web block-by-block. Passionate about penetration testing, firewalls, and secure coding."</p>
+                    
+                    <div class="skills-section">
+                        <h3 class="section-title">Core Skills</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Wireshark</span>
+                            <span class="skill-tag">PenTesting</span>
+                            <span class="skill-tag">Python</span>
+                        </div>
+                    </div>
+                    
+                    <button class="contact-btn" onclick="connectStudent('Marcus Vance')">Contact Me</button>
+                </div>
+            </div>
+
+            <!-- Card 4: Elena Rostova (Purple Accent Class) -->
+            <div class="profile-card card-purple">
+                <div class="card-inner">
+                    <div class="photo-container">
+                        <img src="assets/avatar_elena.png" alt="Elena Rostova" class="student-photo">
+                    </div>
+                    <h2 class="student-name">Elena Rostova</h2>
+                    <span class="course-badge">Data Science</span>
+                    
+                    <p class="bio">"Turning complex numbers and datasets into clean, actionable stories using advanced machine learning models."</p>
+                    
+                    <div class="skills-section">
+                        <h3 class="section-title">Core Skills</h3>
+                        <div class="skills-list">
+                            <span class="skill-tag">SQL / R</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Tableau</span>
+                        </div>
+                    </div>
+                    
+                    <button class="contact-btn" onclick="connectStudent('Elena Rostova')">Contact Me</button>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- Interactive toast notification box -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Project Footer -->
+        <footer class="footer">
+            <p>Task 1 - College Internship Project | Designed with Glassmorphism & Custom 3D Tilt Animations</p>
+        </footer>
+    </div>
+
+    <!-- Link to the JavaScript logic -->
+    <script src="script.js"></script>
+</body>
+</html>

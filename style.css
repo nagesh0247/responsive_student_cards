@@ -1,0 +1,367 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, #06050f 0%, #0f0c24 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+
+.bg-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(150px);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.bg-glow-1 {
+    background: linear-gradient(to right, #7f00ff, #ff007f);
+    top: -80px;
+    left: -80px;
+}
+
+.bg-glow-2 {
+    background: linear-gradient(to right, #00f2fe, #4facfe);
+    bottom: -120px;
+    right: -120px;
+}
+
+/* Layout Main Container */
+.container {
+    max-width: 1200px;
+    width: 90%;
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Page Header Typography */
+.header {
+    text-align: center;
+    max-width: 600px;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #ffffff, #a39fbc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #a09cbd;
+    line-height: 1.5;
+}
+
+/* Responsive Grid Layout for cards */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+    justify-items: center;
+    perspective: 1000px; 
+}
+
+/* Core Glassmorphic Card Style */
+.profile-card {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 500px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    overflow: hidden;
+    
+    /* Prepares the card child elements for 3D translations */
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+/* Common Hover properties for all cards */
+.profile-card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Card Inner Content Area */
+.card-inner {
+    padding: 25px 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    transform: translateZ(30px); /* Pushes content out slightly for 3D layer feeling */
+}
+
+/* Student Photo Container styling */
+.photo-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    padding: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.profile-card:hover .photo-container {
+    transform: scale(1.08) translateZ(10px);
+}
+
+.student-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Student Name Header styling */
+.student-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Basic Course Badge styling */
+.course-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+/* Quote/Bio styling */
+.bio {
+    font-size: 0.85rem;
+    color: #a09cbd;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+/* Skills Section & Badges styling */
+.skills-section {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 8px;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.skill-tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #a09cbd;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.profile-card:hover .skill-tag {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Action Button Base styling */
+.contact-btn {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #06050f;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.contact-btn:active {
+    transform: scale(0.97);
+}
+
+/* 1. Cyan Theme (Alex Rivera) */
+.card-cyan:hover {
+    box-shadow: 0 15px 30px rgba(0, 242, 254, 0.22);
+    border-color: rgba(0, 242, 254, 0.35);
+}
+.card-cyan .photo-container {
+    background: linear-gradient(135deg, #00f2fe, transparent);
+}
+.card-cyan .course-badge {
+    color: #00f2fe;
+    border: 1px solid rgba(0, 242, 254, 0.25);
+    background: rgba(0, 242, 254, 0.05);
+}
+.card-cyan .contact-btn:hover {
+    background: #00f2fe;
+    color: #06050f;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.45);
+}
+
+/* 2. Pink Theme (Jessica Chen) */
+.card-pink:hover {
+    box-shadow: 0 15px 30px rgba(255, 8, 68, 0.22);
+    border-color: rgba(255, 8, 68, 0.35);
+}
+.card-pink .photo-container {
+    background: linear-gradient(135deg, #ff0844, transparent);
+}
+.card-pink .course-badge {
+    color: #ff0844;
+    border: 1px solid rgba(255, 8, 68, 0.25);
+    background: rgba(255, 8, 68, 0.05);
+}
+.card-pink .contact-btn:hover {
+    background: #ff0844;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 8, 68, 0.45);
+}
+
+/* 3. Green Theme (Marcus Vance) */
+.card-green:hover {
+    box-shadow: 0 15px 30px rgba(0, 255, 135, 0.22);
+    border-color: rgba(0, 255, 135, 0.35);
+}
+.card-green .photo-container {
+    background: linear-gradient(135deg, #00ff87, transparent);
+}
+.card-green .course-badge {
+    color: #00ff87;
+    border: 1px solid rgba(0, 255, 135, 0.25);
+    background: rgba(0, 255, 135, 0.05);
+}
+.card-green .contact-btn:hover {
+    background: #00ff87;
+    color: #06050f;
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.45);
+}
+
+/* 4. Purple Theme (Elena Rostova) */
+.card-purple:hover {
+    box-shadow: 0 15px 30px rgba(177, 159, 251, 0.22);
+    border-color: rgba(177, 159, 251, 0.35);
+}
+.card-purple .photo-container {
+    background: linear-gradient(135deg, #b19ffb, transparent);
+}
+.card-purple .course-badge {
+    color: #b19ffb;
+    border: 1px solid rgba(177, 159, 251, 0.25);
+    background: rgba(177, 159, 251, 0.05);
+}
+.card-purple .contact-btn:hover {
+    background: #b19ffb;
+    color: #06050f;
+    box-shadow: 0 0 15px rgba(177, 159, 251, 0.45);
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    background: rgba(15, 12, 36, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+
+/* Tablets & Smaller viewports (e.g. < 900px) */
+@media (max-width: 900px) {
+    .main-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* Mobile Phones (e.g. < 600px) */
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .container {
+        width: 85%;
+        gap: 30px;
+    }
+
+    .profile-card {
+        height: 480px; 
+    }
+
+    .card-inner {
+        padding: 20px 15px;
+    }
+}
